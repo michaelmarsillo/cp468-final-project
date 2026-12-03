@@ -1,0 +1,8 @@
+{
+  "api_key": "PASTE_YOUR_KEY_HERE_OR_USE_GEMINI_API_KEY",
+  "model": "gemini-flash-lite-latest",
+  "api_version": "v1beta",
+  "temperature": 0.2,
+  "max_retries": 2,
+  "difficulty": "hard"
+}
