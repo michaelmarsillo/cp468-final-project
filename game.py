@@ -29,8 +29,7 @@ def drop_piece(board, column, player):
     if column not in get_valid_moves(board):
         raise ValueError("Invalid column")
 
-    # Copy the board so AI agents can simulate moves
-    # without changing the current game.
+    # Copy the board so AI agents can simulate moves without changing the current game.
     new_board = [row.copy() for row in board]
 
     # Start from the bottom to simulate gravity.
