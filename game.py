@@ -1,10 +1,17 @@
-# Code for Connect 4 Board
-# Creates an empty Connect 4 board.
+# Connect 4 game functions
+
+# Default board has 6 rows and 7 columns.
+# 0 = empty, 1 = player one, 2 = player two.
 def create_board(rows=6, columns=7):
-    return [[0 for c in range(columns)] for r in range(rows)]
+    board = []
+
+    for row in range(rows):
+        board.append([0] * columns)
+
+    return board
 
 
-# Returns columns that are not full.
+# A column is available if its top space is empty.
 def get_valid_moves(board):
     moves = []
 
@@ -15,13 +22,18 @@ def get_valid_moves(board):
     return moves
 
 
-# Drops a piece into the lowest available space
 def drop_piece(board, column, player):
-    if column not in get_valid_moves(board):
-        raise ValueError("Invalid move")
+    if player not in [1, 2]:
+        raise ValueError("Invalid player")
 
+    if column not in get_valid_moves(board):
+        raise ValueError("Invalid column")
+
+    # Copy the board so AI agents can simulate moves
+    # without changing the current game.
     new_board = [row.copy() for row in board]
 
+    # Start from the bottom to simulate gravity.
     for row in range(len(new_board) - 1, -1, -1):
         if new_board[row][column] == 0:
             new_board[row][column] = player
@@ -30,15 +42,18 @@ def drop_piece(board, column, player):
     return new_board
 
 
-# Checks for four connected pieces
 def check_win(board, player):
     rows = len(board)
     columns = len(board[0])
 
+    # Horizontal, vertical and both diagonal directions.
     directions = [(0, 1), (1, 0), (1, 1), (1, -1)]
 
     for row in range(rows):
         for column in range(columns):
+            if board[row][column] != player:
+                continue
+
             for dr, dc in directions:
                 count = 0
 
@@ -46,13 +61,14 @@ def check_win(board, player):
                     r = row + dr * i
                     c = column + dc * i
 
-                    if 0 <= r < rows and 0 <= c < columns:
-                        if board[r][c] == player:
-                            count += 1
-                        else:
-                            break
-                    else:
+                    # Stop if the position is outside the board.
+                    if not (0 <= r < rows and 0 <= c < columns):
                         break
+
+                    if board[r][c] != player:
+                        break
+
+                    count += 1
 
                 if count == 4:
                     return True
@@ -60,16 +76,18 @@ def check_win(board, player):
     return False
 
 
-# Checks if the game ended in a draw
+# A draw occurs when the board is full and nobody has won.
 def is_draw(board):
-    return (
-        len(get_valid_moves(board)) == 0
-        and not check_win(board, 1)
-        and not check_win(board, 2)
-    )
+    if get_valid_moves(board):
+        return False
+
+    if check_win(board, 1) or check_win(board, 2):
+        return False
+
+    return True
 
 
-# Displays the board in the terminal
+# Display the board using X and O instead of numbers.
 def print_board(board):
     symbols = {0: ".", 1: "X", 2: "O"}
 
