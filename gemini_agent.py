@@ -2,16 +2,17 @@
 
 Instead of searching a game tree, this agent describes the board to Google's
 Gemini model and asks it for a column. The reply is checked, and if Gemini
-gives an illegal or unreadable answer it is asked again; after the last retry
+gives an illegal or unreadable answer it is asked again then after the last retry
 the agent falls back to a random legal column so the game never crashes.
 
 Setup:
-  1. pip install google-genai
-  2. Get a free API key from Google AI Studio (https://aistudio.google.com/apikey)
-  3. Either set the environment variable GEMINI_API_KEY, or copy
-     gemini_config.example.json to gemini_config.json and paste the key there.
-     (Never commit gemini_config.json with a real key to GitHub.)
+1. Install google-genai: pip install google-genai
+2. Obtain an API key from Google AI Studio.
+3. Set GEMINI_API_KEY or add the key to gemini_config.json.
+
+Do not commit your API key to GitHub.
 """
+
 import json
 import os
 import random
