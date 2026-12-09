@@ -96,9 +96,11 @@ def build_prompt(board, player, difficulty, slip=0.0):
 
 def parse_column(text, valid):
     """Take the first number in the reply; accept it only if it is a legal column."""
-    match = re.search(r"\d+", text or "")
-    if match and int(match.group()) in valid:
-        return int(match.group())
+    match = re.search(r"-?\d+", (text or "").replace("−", "-"))
+    if match:
+        column = int(match.group())
+        if column in valid:
+            return column
     return None
 
 
