@@ -165,6 +165,7 @@ def search_benchmark(sizes, depths, positions, slip, max_seconds, expecti_max_de
 
             if "minimax" in chosen and "alpha-beta" in chosen:
                 same = sum(a == b for a, b in zip(chosen["minimax"], chosen["alpha-beta"]))
+                # The last batch of rows belongs to this board size and depth.
                 for row in results[-len(chosen):]:
                     if row["agent"] in ("minimax", "alpha-beta"):
                         row["minimax_alpha_beta_same_move"] = f"{same}/{len(boards)}"
@@ -198,6 +199,7 @@ def make_agent(name, depth, expecti_depth, slip, gemini, gemini_delay, rng):
         def gemini_move(board, player):
             if gemini_delay:
                 time.sleep(gemini_delay)     # stay under the free tier's requests-per-minute limit
+            # Gemini doesn't visit any nodes in our local game tree.
             return gemini.choose_move(board, player, slip).column, 0
         return gemini_move
     if name == "expectiminimax":

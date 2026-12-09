@@ -54,6 +54,7 @@ def choose_move(board, player, depth=4, *, prune=False, trace_limit=0):
 
     opponent = 3 - player
     columns = len(board[0])
+    # All positions in this search use the same four-cell coordinates.
     windows = tuple(_windows(len(board), columns))
     # Make any terminal win or loss outweigh every possible heuristic score.
     win_score = len(windows) * max(WINDOW_SCORES) + 1
@@ -67,6 +68,7 @@ def choose_move(board, player, depth=4, *, prune=False, trace_limit=0):
         nonlocal nodes, skipped_branches
         nodes += 1
 
+        # More drops left means an earlier win or loss.
         if check_win(position, player):
             return win_score + remaining, None
         if check_win(position, opponent):
@@ -97,6 +99,7 @@ def choose_move(board, player, depth=4, *, prune=False, trace_limit=0):
                 else:
                     beta = min(beta, best_score)
                 if alpha >= beta:
+                    # Count the remaining sibling moves without building their boards.
                     skipped = len(moves) - index - 1
                     skipped_branches += skipped
                     if skipped and len(cutoffs) < trace_limit:

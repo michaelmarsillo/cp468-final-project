@@ -45,7 +45,8 @@ def check_win(board, player):
     rows = len(board)
     columns = len(board[0])
 
-    # Horizontal, vertical and both diagonal directions.
+    # Check right, down and both downward diagonals. Starting at either end
+    # of a line gives the same win, so we only need one direction per line.
     directions = [(0, 1), (1, 0), (1, 1), (1, -1)]
 
     for row in range(rows):

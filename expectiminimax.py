@@ -81,6 +81,7 @@ def choose_move(board, player, depth=4, *, slip=0.2):
         expected = 0.0
         for probability, landed_column in drop_outcomes(position, aimed_column, slip):
             child = drop_piece(position, landed_column, turn)
+            # Count a ply after the disc lands and the turn passes.
             value, _ = decision_node(child, 3 - turn, remaining - 1)
             expected += probability * value
         return expected

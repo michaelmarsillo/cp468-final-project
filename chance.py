@@ -1,11 +1,11 @@
-"""Chance rule for Connect 4:"slippery drop".
+"""Slippery drops for Connect 4.
 
 With probability (1 - slip) the disc lands in the column the player chose.
 With probability slip it slides into a neighbouring column (left or right),
 split evenly between the neighbours that still have space. If neither
 neighbour has space, the disc always lands where it was aimed.
 
-slip = 0 gives normal Connect 4, so the rest of the group's code is unaffected.
+Set slip to 0 for ordinary Connect 4.
 """
 import random
 
@@ -13,7 +13,7 @@ from game import get_valid_moves
 
 
 def drop_outcomes(board, column, slip):
-    """ List every (probability, landing column) for aiming at 'column'.
+    """List the probabilities and landing columns for a drop aimed at column.
 
     The probabilities always add up to 1. Expectiminimax uses this list
     for its chance nodes, and random_drop samples from it in the real game.
@@ -31,7 +31,7 @@ def drop_outcomes(board, column, slip):
 
 
 def random_drop(board, column, slip, rng=random):
-    """ Pick where a disc aimed at 'column' actually lands."""
+    """Sample the landing column using the same odds as the search."""
     outcomes = drop_outcomes(board, column, slip)
     probabilities = [p for p, _ in outcomes]
     columns = [c for _, c in outcomes]

@@ -86,6 +86,7 @@ if slip is None:
 if slip > 0:
     print(f"Slippery drops ON: a disc slips to a neighbouring column {slip:.0%} of the time.")
 
+# Local games can run without a Gemini key or the SDK installed.
 gemini_agent = None
 if "gemini" in (player_one_agent, player_two_agent):
     from gemini_agent import GeminiAgent
@@ -144,6 +145,7 @@ while True:
                 columns = ", ".join(map(str, cutoff.skipped_columns))
                 print(f"  PRUNED after column path {path}: skipped {columns} (alpha={cutoff.alpha}, beta={cutoff.beta})")
 
+    # A slip can happen on either player's turn, regardless of who aimed the disc.
     if slip > 0:
         landed = random_drop(board, column, slip)
         if landed != column:

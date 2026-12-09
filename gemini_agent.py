@@ -1,9 +1,9 @@
 """Gemini agent for Connect 4.
 
 Instead of searching a game tree, this agent describes the board to Google's
-Gemini model and asks it for a column. The reply is checked, and if Gemini
-gives an illegal or unreadable answer it is asked again then after the last retry
-the agent falls back to a random legal column so the game never crashes.
+Gemini model and asks it for a column. If Gemini gives an illegal or
+unreadable answer, the agent asks again. If the retries run out, it picks a
+random legal column so play can continue.
 
 Setup:
 1. Install google-genai: pip install google-genai
@@ -132,6 +132,7 @@ class GeminiAgent:
         prompt = build_prompt(board, player, self.config["difficulty"], slip)
         reply = ""
 
+        # max_retries counts extra tries after the first call.
         for attempt in range(1, self.config["max_retries"] + 2):
             try:
                 reply = self.ask(prompt)
